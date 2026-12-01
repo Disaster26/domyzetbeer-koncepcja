@@ -12,7 +12,8 @@
 <meta property="og:image" content="img/hero-1024.webp">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo-rdzen.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/hero-1536.webp" imagesrcset="img/hero-640.webp 640w, img/hero-1024.webp 1024w, img/hero-1536.webp 1536w" imagesizes="(min-width: 960px) 1300px, 100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 600px)" imagesrcset="img/hero-m-440.webp 440w, img/hero-m-660.webp 660w" imagesizes="(max-height: 560px) 380px, 520px" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 601px)" imagesrcset="img/hero-640.webp 640w, img/hero-1024.webp 1024w, img/hero-1536.webp 1536w" imagesizes="(min-width: 2000px) 1300px, (max-aspect-ratio: 3/2) 150vh, 100vw" fetchpriority="high">
 <style>@font-face{font-family:"Archivo";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/archivo-rdzen.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00B0,U+00B7,U+00BB,U+00D3,U+00D7,U+00F3,U+2013,U+2018-2019,U+201C-201E,U+2026}
 @font-face{font-family:"Archivo";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/archivo-pl.woff2) format("woff2");unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
 :root{--g:#00772B;--gd:#0B3F22;--gdd:#082E19;--o:#E87800;--od:#C76500;--ink:#16211B;--mut:#4B5850;--line:#D5DBD7;--gray:#EFF2F0;--w:#fff;--head:64px}
@@ -57,6 +58,21 @@ p{margin:0}
 .hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 60%}
 .hero-img::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--o);z-index:1}
 .cap{position:absolute;right:0;bottom:0;background:rgba(11,63,34,.88);color:#fff;font-size:14px;padding:8px 14px}
+.hero picture{display:contents}
+/* do 1999 px: zdjęcie na cały pierwszy ekran, tekst na ciemnozielonym gradiencie
+   (zdjęcie 1536 px przy cover max ok. 1,3x); od 2000 px układ dzielony powyżej */
+@media (max-width:1999px){
+  .hero{display:flex;position:relative;isolation:isolate;min-height:min(calc(100svh - var(--head) - 1px),960px)}
+  .hero-img{position:absolute;inset:0;z-index:-1;background:#2f4a2c}
+  .hero-img img{object-position:62% 25%}
+  .hero-img::before{left:0;right:0;top:auto;bottom:0;width:auto;height:6px;z-index:2}
+  .hero-img::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,rgba(5,36,19,.9) 0,rgba(5,36,19,.78) 30%,rgba(5,36,19,.3) 52%,rgba(5,36,19,0) 66%),linear-gradient(0deg,rgba(5,36,19,.35) 0,rgba(5,36,19,0) 30%)}
+  .hero-txt{flex:1;background:none;align-items:center}
+  .hero-in{margin:0 auto;width:min(1240px,100% - 40px);max-width:none;padding:56px 0 64px}
+  .hero-in>*{max-width:560px}
+  .cap{bottom:6px}
+}
 
 /* sekcje */
 .sec{padding:clamp(64px,8vw,120px) 0}
@@ -170,12 +186,14 @@ p{margin:0}
   .nav.open{transform:none}
   .nav a{font-size:22px;padding:16px 0;border-bottom:1px solid var(--line)}
   .logo-svg{width:104px}
-  .hero{grid-template-columns:1fr;min-height:0}
-  .hero-img{order:-1;aspect-ratio:16/9;max-height:31svh;width:100%}
-  .hero-img::before{width:auto;height:5px;top:auto;bottom:0;right:0}
-  .cap{font-size:12px;padding:5px 10px;bottom:5px}
-  .hero-in{padding:22px 20px 26px;margin:0;max-width:none}
-  .hero .roof{width:50px;margin-bottom:10px}
+  .hero{min-height:calc(100svh - var(--head) - 1px)}
+  .hero-img::before{height:5px}
+  .hero-img::after{display:none}
+  .hero-txt{align-items:flex-end}
+  .hero-in{width:100%;padding:120px 20px 30px;
+    background:linear-gradient(0deg,rgba(5,36,19,.92) 0,rgba(5,36,19,.78) calc(100% - 140px),rgba(5,36,19,.45) calc(100% - 70px),rgba(5,36,19,0) 100%)}
+  .cap{font-size:12px;padding:5px 10px;top:12px;right:12px;bottom:auto;background:rgba(5,36,19,.72)}
+  .hero .roof{width:50px;margin-bottom:12px}
   .hero h1{font-size:clamp(28px,7.6vw,40px)}
   .hero .lead{font-size:16.5px;margin-top:14px}
   .hero .acts{margin-top:24px}
@@ -204,8 +222,8 @@ p{margin:0}
   .tel{font-size:15px}
 }
 @media (max-height:700px) and (max-width:960px){
-  .hero-img{max-height:26svh}
   .hero .roof{display:none}
+  .hero-in{padding-top:96px}
   .hero .lead{margin-top:10px}
   .hero .acts{margin-top:24px}
   .hero-in{padding-bottom:18px}
@@ -262,7 +280,10 @@ p{margin:0}
     </div>
   </div>
   <div class="hero-img">
-    <img src="img/hero-1536.webp" srcset="img/hero-640.webp 640w, img/hero-1024.webp 1024w, img/hero-1536.webp 1536w" sizes="(min-width: 960px) 1300px, 100vw" width="1536" height="1024" alt="Dom Zetbeer102 z elewacją z desek i dużym przeszkleniem w szczycie" fetchpriority="high">
+    <picture>
+      <source media="(max-width: 600px)" srcset="img/hero-m-440.webp 440w, img/hero-m-660.webp 660w" sizes="(max-height: 560px) 380px, 520px" width="660" height="1024">
+      <img src="img/hero-1536.webp" srcset="img/hero-640.webp 640w, img/hero-1024.webp 1024w, img/hero-1536.webp 1536w" sizes="(min-width: 2000px) 1300px, (max-aspect-ratio: 3/2) 150vh, 100vw" width="1536" height="1024" alt="Dom Zetbeer102 z elewacją z desek i dużym przeszkleniem w szczycie" fetchpriority="high">
+    </picture>
     <span class="cap">Zetbeer102, dom parterowy 101,95 m²</span>
   </div>
 </section>
